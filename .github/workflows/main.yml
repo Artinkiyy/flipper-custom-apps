@@ -1,0 +1,24 @@
+name: X-BLE Spam
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Flipper Application
+        id: build_fap
+        uses: flipperdevices/flipperzero-ufbt-action@v1
+        with:
+          app-dir: x_ble_spam
+          sdk-url: https://github.com/Next-Flip/Momentum-Firmware/releases/download/mntm-012/flipper-z-f7-sdk-mntm-012.zip
+
+      - name: Upload FAP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: x_ble_spam
+          path: ${{ steps.build_fap.outputs.fap-artifacts }}
