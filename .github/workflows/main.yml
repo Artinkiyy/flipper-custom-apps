@@ -18,7 +18,7 @@ jobs:
       - name: Install ufbt and Momentum SDK
         run: |
           pip install ufbt
-          ufbt update --hw-target=f7 --url=https://github.com
+          ufbt update --index-url=https://up.momentum-fw.dev/firmware/directory.json --channel=release
 
       - name: Build X-BLE Spam
         run: |
