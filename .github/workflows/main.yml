@@ -18,12 +18,14 @@ jobs:
       - name: Install ufbt and Momentum SDK
         run: |
           pip install ufbt
-          ufbt update --index-url=https://up.momentum-fw.dev/firmware/directory.json --channel=release
+          ufbt update --index-url=https://momentum-fw.dev --channel=release
 
       - name: Build X-BLE Spam
         run: |
           cd x_ble_spam
           ufbt build
+          mkdir -p dist
+          cp ~/.ufbt/build/*.fap dist/ || true
 
       - name: Upload FAP artifact
         uses: actions/upload-artifact@v4
