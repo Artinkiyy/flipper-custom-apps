@@ -10,15 +10,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Flipper Application
-        id: build_fap
-        uses: flipperdevices/flipperzero-ufbt-action@v1
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          app-dir: x_ble_spam
-          sdk-url: https://github.com/Next-Flip/Momentum-Firmware/releases/download/mntm-012/flipper-z-f7-sdk-mntm-012.zip
+          python-version: '3.11'
+
+      - name: Install ufbt and Momentum SDK
+        run: |
+          pip install ufbt
+          ufbt update --url=https://github.com
+
+      - name: Build X-BLE Spam
+        run: |
+          cd x_ble_spam
+          ufbt build
 
       - name: Upload FAP artifact
         uses: actions/upload-artifact@v4
         with:
           name: x_ble_spam
-          path: ${{ steps.build_fap.outputs.fap-artifacts }}
+          path: x_ble_spam/dist/*.fap
